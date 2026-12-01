@@ -18,7 +18,9 @@ def main():
     # Set environment variables
     env = os.environ.copy()
     env['GCP_PROJECT'] = 'pipeline-466508'
-    env['GOOGLE_APPLICATION_CREDENTIALS'] = '/Users/liamtabibzadeh/Documents/hobby/env_files/pipeline-466508-86be2f5fd346.json'
+    if not env.get('GOOGLE_APPLICATION_CREDENTIALS'):
+        print("❌ Set GOOGLE_APPLICATION_CREDENTIALS to your service-account key file before running this test")
+        return False
     
     print("🚀 TESTING ECOMMERCE ANALYTICS PIPELINE")
     print(f"Base directory: {base_dir}")
